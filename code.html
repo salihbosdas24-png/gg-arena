@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GG ARENA | Profesyonel Simülasyon, PlayStation 5 & Oyun Merkezi — Yakutiye, Erzurum</title>
+  <meta name="description" content="Yakutiye / Erzurum GG ARENA: Profesyonel Moza ve Thrustmaster ekipmanlarıyla arkadaş gruplarıyla yarış, tır ve otobüs simülasyonu; +100 oyunlu PlayStation 5 salon içi ve eve kiralama; okey ve kutu oyunları." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif'],
+          },
+          colors: {
+            arena: {
+              bg: '#080912',
+              surface: '#0E1120',
+              card: '#15192E',
+              border: '#2A3052',
+              orange: '#FF5500',
+              amber: '#FBBF24',
+              pink: '#F43F8E',
+              purple: '#A855F7',
+              blue: '#0EA5E9',
+              emerald: '#10B981',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #080912;
+      color: #F8FAFC;
+      max-width: 100%;
+    }
+
+    button, a {
+      touch-action: manipulation;
+    }
+
+    .grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(244, 63, 142, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 85, 0, 0.08) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    .glass-header {
+      background: rgba(8, 9, 18, 0.94);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    .card-hover {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    @media (hover: hover) {
+      .card-hover:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 22px 44px -16px rgba(244, 63, 142, 0.34), 0 10px 24px -14px rgba(14, 165, 233, 0.3);
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-arena-pink selection:text-white">
+
+  <div class="fixed top-0 inset-x-0 h-1 z-50 bg-gradient-to-r from-arena-orange via-arena-amber via-arena-pink via-arena-purple to-arena-blue"></div>
+
+  <header class="fixed top-1 inset-x-0 z-40 glass-header border-b border-arena-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-arena-card border border-arena-orange/60 flex items-center justify-center shadow-lg shadow-arena-orange/20">
+          <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="GG ARENA Amblemi">
+            <defs>
+              <linearGradient id="ggHeaderGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FF5500" />
+                <stop offset="45%" stop-color="#FBBF24" />
+                <stop offset="80%" stop-color="#F43F8E" />
+                <stop offset="100%" stop-color="#0EA5E9" />
+              </linearGradient>
+            </defs>
+            <polygon points="32,4 56,17 56,47 32,60 8,47 8,17" fill="#0E1120" stroke="url(#ggHeaderGrad)" stroke-width="3.2" />
+            <path d="M21 13.5L26 20L32 12L38 20L43 13.5L40.5 23H23.5L21 13.5Z" fill="#FBBF24" />
+            <text x="32" y="37" text-anchor="middle" fill="#FFFFFF" font-family="Orbitron, sans-serif" font-weight="800" font-size="14" letter-spacing="0.5">GG</text>
+            <text x="32" y="48" text-anchor="middle" fill="url(#ggHeaderGrad)" font-family="Orbitron, sans-serif" font-weight="800" font-size="6.8" letter-spacing="1.2">ARENA</text>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-lg sm:text-2xl tracking-wider text-white">
+            GG <span class="bg-gradient-to-r from-arena-orange via-arena-amber via-arena-pink to-arena-blue bg-clip-text text-transparent">ARENA</span>
+          </span>
+          <span class="block text-[10px] sm:text-[11px] uppercase tracking-widest text-amber-300/90 font-medium -mt-0.5">
+            Yakutiye • Erzurum
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#simulasyon" class="hover:text-arena-orange transition">Simülasyon</a>
+        <a href="#ps5" class="hover:text-sky-400 transition">PlayStation 5 & Kiralama</a>
+        <a href="#sosyal-oyunlar" class="hover:text-emerald-400 transition">Okey & Kutu Oyunları</a>
+        <a href="#vitrin" class="hover:text-pink-400 transition">Salon Vitrinimiz</a>
+        <a href="#iletisim" class="hover:text-amber-300 transition">İletişim & Konum</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="tel:+905051405238" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-arena-card hover:bg-slate-800 border border-arena-orange/50 text-sm font-semibold text-white transition">
+          <span>0505 140 52 38</span>
+        </a>
+
+        <button type="button" onclick="openReservationModal('Simülasyon Merkezi (Moza & Thrustmaster)')" class="inline-flex items-center gap-2 px-3.5 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-arena-orange via-arena-pink to-arena-purple text-white font-semibold text-xs sm:text-sm shadow-lg shadow-arena-pink/25 cursor-pointer">
+          <span>Rezervasyon</span>
+        </button>
+
+        <button type="button" id="mobile-menu-toggle" aria-label="Menüyü Aç/Kapat" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl bg-arena-card border border-arena-border text-slate-200 hover:text-white cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-arena-surface border-b border-arena-border px-4 py-4 space-y-2 max-h-[80vh] overflow-y-auto">
+      <a href="#simulasyon" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 bg-arena-card/50">Simülasyon Merkezi</a>
+      <a href="#ps5" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 bg-arena-card/50">PlayStation 5 & Kiralama</a>
+      <a href="#sosyal-oyunlar" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 bg-arena-card/50">Okey & Kutu Oyunları</a>
+      <a href="#vitrin" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 bg-arena-card/50">Salon Vitrinimiz</a>
+      <a href="#iletisim" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 bg-arena-card/50">İletişim & Konum</a>
+      <div class="grid grid-cols-3 gap-2 pt-2">
+        <a href="tel:+905051405238" class="py-2.5 px-2 rounded-xl bg-arena-card border border-arena-orange/50 text-center text-xs font-semibold text-arena-orange">0505 140 52 38</a>
+        <a href="https://instagram.com/ggarenaerzurum" target="_blank" rel="noopener noreferrer" class="py-2.5 px-2 rounded-xl bg-arena-card border border-arena-pink/50 text-center text-xs font-semibold text-pink-400">@ggarenaerzurum</a>
+        <a href="https://maps.app.goo.gl/tDtREw4BgUiPkvVC9" target="_blank" rel="noopener noreferrer" class="py-2.5 px-2 rounded-xl bg-arena-card border border-arena-blue/50 text-center text-xs font-semibold text-sky-400">Harita</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="overflow-x-clip">
+    <section class="relative pt-28 pb-16 lg:pt-40 lg:pb-28 grid-pattern">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-arena-card border border-arena-pink/40 text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-amber-300">
+            <span class="w-2 h-2 rounded-full bg-gradient-to-r from-arena-orange to-arena-pink shrink-0"></span>
+            <span>Yakutiye / Erzurum • Eğlence & Simülasyon Merkezi</span>
+          </div>
+
+          <h1 class="font-display text-2xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight text-white">
+            Gerçekçi Sürüş ve <span class="bg-gradient-to-r from-arena-orange via-arena-amber via-arena-pink to-arena-blue bg-clip-text text-transparent">Yeni Nesil Oyun</span> Deneyimi
+          </h1>
+
+          <p class="text-slate-300 text-sm sm:text-lg leading-relaxed max-w-2xl">
+            Profesyonel <strong class="text-amber-300">Moza</strong> ve <strong class="text-sky-300">Thrustmaster</strong> ekipmanlarıyla donatılmış simülasyon alanımızda arkadaş gruplarıyla birlikte ister <strong class="text-arena-orange">yarış</strong> ister <strong class="text-arena-amber">tır</strong> ister <strong class="text-sky-400">otobüs</strong> sürün; yüksek gerçeklik sunan sürüş deneyimini paylaşın. <strong class="text-pink-400">+100 oyun</strong> seçeneğiyle salon içi veya eve kiralama seçeneklerimiz kapsamında <strong class="text-pink-400">PlayStation 5</strong> hizmeti sunuyor, ayrıca <strong class="text-emerald-400">okey ve kutu oyunları</strong> alternatifleri sağlıyoruz.
+          </p>
+
+          <p class="text-slate-400 text-xs sm:text-base leading-relaxed max-w-2xl">
+            Bireysel ziyaretçiler ve arkadaş grupları için konforlu, kaliteli ve çok yönlü bir eğlence ortamı sunuyoruz.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3.5 pt-1">
+            <button type="button" onclick="openReservationModal('Simülasyon Merkezi (Moza & Thrustmaster)')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-arena-orange via-arena-pink to-arena-purple text-white font-bold text-sm sm:text-base shadow-xl shadow-arena-pink/25 cursor-pointer">
+              Hemen Rezervasyon Yap
+            </button>
+            <a href="tel:+905051405238" class="flex-1 sm:flex-initial text-center px-4 py-3 rounded-xl bg-arena-card border border-arena-orange/50 text-amber-300 font-semibold text-xs sm:text-base">
+              0505 140 52 38
+            </a>
+            <a href="https://maps.app.goo.gl/tDtREw4BgUiPkvVC9" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial text-center px-4 py-3 rounded-xl bg-arena-card border border-arena-blue/50 text-sky-400 font-semibold text-xs sm:text-base">
+              Konumu Aç
+            </a>
+            <a href="https://instagram.com/ggarenaerzurum" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center px-4 py-3 rounded-xl bg-arena-card border border-arena-pink/50 text-pink-400 font-semibold text-xs sm:text-base">
+              @ggarenaerzurum
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-arena-card border border-arena-pink/40 p-4 sm:p-6 shadow-2xl shadow-arena-pink/15">
+            <div class="flex items-center justify-between gap-2 text-xs text-slate-400 pb-3 border-b border-arena-border">
+              <span class="font-display font-bold bg-gradient-to-r from-arena-orange to-arena-amber bg-clip-text text-transparent tracking-wider">PRO KOKPİT SİSTEMİ</span>
+              <span class="px-2.5 py-1 rounded-full bg-gradient-to-r from-arena-orange/20 to-arena-pink/20 border border-arena-pink/40 text-pink-300 font-semibold text-[11px]">MOZA & THRUSTMASTER</span>
+            </div>
+
+            <div class="my-4 rounded-2xl bg-gradient-to-br from-[#19142B] via-[#0B0F1D] to-[#0E1D30] border border-arena-purple/40 p-3 sm:p-4">
+              <svg class="w-full h-44 sm:h-52" viewBox="0 0 420 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Simülasyon Direksiyon ve Kokpit Çizimi">
+                <defs>
+                  <linearGradient id="cockpitScreenGrad" x1="65" y1="16" x2="355" y2="134" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FF5500" />
+                    <stop offset="50%" stop-color="#F43F8E" />
+                    <stop offset="100%" stop-color="#0EA5E9" />
+                  </linearGradient>
+                  <linearGradient id="cockpitWheelGrad" x1="174" y1="130" x2="246" y2="202" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FF5500" />
+                    <stop offset="50%" stop-color="#FBBF24" />
+                    <stop offset="100%" stop-color="#F43F8E" />
+                  </linearGradient>
+                </defs>
+                <rect x="65" y="16" width="290" height="118" rx="12" fill="#080B12" stroke="url(#cockpitScreenGrad)" stroke-width="2.8" />
+                <rect x="77" y="26" width="266" height="98" rx="8" fill="#101828" />
+                <path d="M165 124L198 62H222L255 124H165Z" fill="#1E293B" />
+                <path d="M210 62V124" stroke="#FBBF24" stroke-width="2.5" stroke-dasharray="8 7" />
+                <rect x="90" y="38" width="64" height="22" rx="5" fill="#0B111E" stroke="#0EA5E9" stroke-width="1.4" />
+                <text x="122" y="53" text-anchor="middle" fill="#38BDF8" font-family="Orbitron, sans-serif" font-size="10" font-weight="700">248 KM/H</text>
+                <rect x="266" y="38" width="64" height="22" rx="5" fill="#0B111E" stroke="#F43F8E" stroke-width="1.4" />
+                <text x="298" y="53" text-anchor="middle" fill="#F472B6" font-family="Orbitron, sans-serif" font-size="10" font-weight="700">GRUP SYNC</text>
+                <rect x="172" y="136" width="76" height="20" rx="6" fill="#1E1B36" stroke="#A855F7" stroke-width="2" />
+                <circle cx="210" cy="166" r="36" fill="#0D121D" stroke="url(#cockpitWheelGrad)" stroke-width="7.2" />
+                <circle cx="210" cy="166" r="11" fill="#1E293B" stroke="#0EA5E9" stroke-width="3" />
+                <path d="M178 164H199M221 164H242M210 177V199" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2.5 sm:p-3 rounded-xl bg-gradient-to-b from-arena-orange/15 to-arena-surface border border-arena-orange/40">
+                <div class="font-display font-bold text-xs sm:text-sm text-arena-orange">YARIŞ</div>
+                <div class="text-[11px] text-slate-300 mt-0.5">Pist & Drift</div>
+              </div>
+              <div class="p-2.5 sm:p-3 rounded-xl bg-gradient-to-b from-arena-amber/15 to-arena-surface border border-arena-amber/40">
+                <div class="font-display font-bold text-xs sm:text-sm text-arena-amber">TIR</div>
+                <div class="text-[11px] text-slate-300 mt-0.5">Grup Konvoy</div>
+              </div>
+              <div class="p-2.5 sm:p-3 rounded-xl bg-gradient-to-b from-arena-blue/15 to-arena-surface border border-arena-blue/40">
+                <div class="font-display font-bold text-xs sm:text-sm text-sky-400">OTOBÜS</div>
+                <div class="text-[11px] text-slate-300 mt-0.5">Uzun Yol</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulasyon" class="py-16 sm:py-20 bg-arena-surface border-t border-arena-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <div class="max-w-3xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-arena-orange">01 / Simülasyon Merkezi</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">
+              Moza & Thrustmaster ile <span class="bg-gradient-to-r from-arena-orange via-arena-amber to-arena-pink bg-clip-text text-transparent">Arkadaş Gruplarına Özel Sürüş</span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+              Profesyonel Moza ve Thrustmaster ekipmanlarıyla donatılmış simülasyon alanımızda arkadaş gruplarıyla birlikte ister yarış ister tır ister otobüs sürün; yüksek gerçeklik sunan sürüş deneyimini paylaşın.
+            </p>
+          </div>
+          <button type="button" onclick="openReservationModal('Simülasyon Merkezi (Moza & Thrustmaster)')" class="w-full sm:w-auto self-start lg:self-auto px-5 py-3 rounded-xl bg-gradient-to-r from-arena-orange to-arena-pink text-white font-semibold text-sm shadow-lg shadow-arena-orange/20 cursor-pointer">
+            Kokpit Rezervasyonu Yap
+          </button>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5 sm:gap-6">
+          <div class="rounded-2xl bg-gradient-to-b from-arena-orange/10 via-arena-card to-arena-card border border-arena-orange/45 p-6 card-hover flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-arena-orange to-arena-pink text-white flex items-center justify-center mb-5 shadow-md shadow-arena-orange/25">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1v12zm0 0v7" />
+                </svg>
+              </div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-2">Yarış & Drift</h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Yüksek torklu direksiyon geri bildirimi ve hassas pedal tepkileriyle arkadaş grubunuzla aynı pistte rekabetçi turlar veya drift seansları yapın.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-arena-orange/25 flex items-center justify-between">
+              <span class="text-xs text-amber-300 font-medium">Moza & Thrustmaster</span>
+              <button type="button" onclick="openShowcaseModal('simulasyon-yaris')" class="text-xs font-semibold text-arena-orange cursor-pointer">Detayı İncele →</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-b from-arena-amber/10 via-arena-card to-arena-card border border-arena-amber/45 p-6 card-hover flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-arena-amber to-arena-orange text-slate-950 flex items-center justify-center mb-5 shadow-md shadow-arena-amber/25">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z" />
+                  <circle cx="5.5" cy="18.5" r="2.5" />
+                  <circle cx="18.5" cy="18.5" r="2.5" />
+                </svg>
+              </div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-2">Tır & Konvoy Sürüşü</h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Arkadaş gruplarıyla birlikte ağır vasıta konvoylarına katılın; vites geçişleri, uzun yol güzergahları ve gerçekçi sürüş fiziğiyle ekip ruhunu paylaşın.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-arena-amber/25 flex items-center justify-between">
+              <span class="text-xs text-amber-300 font-medium">Grup Konvoy Uygun</span>
+              <button type="button" onclick="openShowcaseModal('simulasyon-tir')" class="text-xs font-semibold text-arena-amber cursor-pointer">Detayı İncele →</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-b from-arena-blue/10 via-arena-card to-arena-card border border-arena-blue/45 p-6 card-hover flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-arena-blue to-arena-purple text-white flex items-center justify-center mb-5 shadow-md shadow-arena-blue/25">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="3" width="16" height="15" rx="2" />
+                  <path d="M4 11h16M8 18v2M16 18v2" />
+                  <circle cx="8" cy="14.5" r="1" />
+                  <circle cx="16" cy="14.5" r="1" />
+                </svg>
+              </div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-2">Otobüs Sürüşü</h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                İster tek başına ister arkadaşlarınızla yan yana şehirlerarası otobüs rotalarında direksiyon başına geçin; akıcı ve keyifli bir sürüş deneyimi yaşayın.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-arena-blue/25 flex items-center justify-between">
+              <span class="text-xs text-sky-300 font-medium">Geniş Açılı Direksiyon</span>
+              <button type="button" onclick="openShowcaseModal('simulasyon-otobus')" class="text-xs font-semibold text-sky-400 cursor-pointer">Detayı İncele →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ps5" class="py-16 sm:py-20 bg-arena-bg border-t border-arena-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 max-w-4xl mb-10 sm:mb-12">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-sky-400">02 / PlayStation 5 & Eve Kiralama</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">
+              <span class="bg-gradient-to-r from-arena-blue via-arena-purple to-arena-pink bg-clip-text text-transparent">+100 Oyun</span> ile Salon İçi ve Eve Kiralama
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+              +100 oyun seçeneğiyle salon içi veya eve kiralama seçeneklerimiz kapsamında PlayStation 5 hizmeti sunuyoruz.
+            </p>
+          </div>
+          <div class="inline-flex items-center justify-center px-5 py-3 rounded-2xl bg-gradient-to-r from-arena-orange via-arena-pink to-arena-purple font-display font-extrabold text-lg sm:text-xl text-white shadow-lg shrink-0 self-start sm:self-auto">
+            +100 OYUN
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-6 sm:gap-8">
+          <div class="rounded-3xl bg-gradient-to-br from-arena-blue/15 via-arena-card to-arena-purple/10 border border-arena-blue/50 p-6 sm:p-8 card-hover flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-gradient-to-r from-arena-blue to-arena-purple text-white text-xs font-bold uppercase">
+                Salon İçi PlayStation 5
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Geniş Ekran & Konforlu Oturma Alanı</h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Arkadaşlarınızla keyifli vakit geçirebileceğiniz düzenli salon alanımızda +100 oyun seçeneğiyle PlayStation 5 keyfini çıkarın.
+              </p>
+              <ul class="space-y-2 text-sm text-slate-200 pt-2">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-arena-blue shrink-0"></span>+100 oyun seçeneğiyle salon içi PlayStation 5 keyfi</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-arena-purple shrink-0"></span>Çok oyunculu arkadaş buluşmalarına uygun düzen</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0"></span>Bireysel ve grup seans seçenekleri</li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-5 border-t border-arena-blue/30 flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onclick="openShowcaseModal('ps5-salon')" class="text-sm font-semibold text-sky-400 cursor-pointer">Hizmet Detayı</button>
+              <button type="button" onclick="openReservationModal('Salon İçi PlayStation 5 (+100 Oyun)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-arena-blue to-arena-purple text-white font-bold text-sm cursor-pointer">
+                Salon İçi Ayırt
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-gradient-to-br from-arena-pink/15 via-arena-card to-arena-orange/10 border border-arena-pink/50 p-6 sm:p-8 card-hover flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-gradient-to-r from-arena-pink to-arena-orange text-white text-xs font-bold uppercase">
+                Eve PlayStation 5 Kiralama
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Evinizde +100 Oyun ile Kesintisiz Eğlence</h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Hafta sonları veya özel buluşmalarda +100 oyun seçeneğiyle PlayStation 5 kiralama hizmetimizden yararlanarak eğlenceyi evinize taşıyın.
+              </p>
+              <ul class="space-y-2 text-sm text-slate-200 pt-2">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-arena-pink shrink-0"></span>+100 oyun seçeneğiyle eve kiralama imkanı</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-arena-orange shrink-0"></span>Arkadaş grupları ve ev buluşmaları için pratik çözüm</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>Telefonla hızlı bilgi ve müsaitlik sorgulama</li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-5 border-t border-arena-pink/30 flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onclick="openShowcaseModal('ps5-kiralama')" class="text-sm font-semibold text-pink-400 cursor-pointer">Kiralama Bilgisi</button>
+              <button type="button" onclick="openReservationModal('Eve PlayStation 5 Kiralama (+100 Oyun)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-arena-pink to-arena-orange text-white font-bold text-sm cursor-pointer">
+                Eve PS5 Kirala
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sosyal-oyunlar" class="py-16 sm:py-20 bg-arena-surface border-t border-arena-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-gradient-to-br from-arena-emerald/15 via-arena-card to-arena-amber/10 border border-arena-emerald/45 p-6 sm:p-10 lg:p-12 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">03 / Okey & Kutu Oyunları</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">
+              Arkadaş Gruplarına Özel <span class="bg-gradient-to-r from-emerald-400 via-amber-300 to-arena-orange bg-clip-text text-transparent">Düzenli ve Keyifli Masa Alanı</span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Keyifli vakit geçirmek isteyen misafirlerimiz için okey ve kutu oyunları alternatifleri sağlıyoruz. Bireysel ziyaretçiler ve arkadaş grupları için konforlu, kaliteli ve çok yönlü bir eğlence ortamı sunuyoruz.
+            </p>
+            <div class="grid sm:grid-cols-3 gap-3 pt-1">
+              <div class="p-4 rounded-2xl bg-arena-surface/90 border border-arena-emerald/40">
+                <div class="font-bold text-emerald-300 text-sm">Okey & Masa Oyunları</div>
+                <div class="text-xs text-slate-300 mt-1">Düzenli ve temiz takımlar</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-arena-surface/90 border border-arena-amber/40">
+                <div class="font-bold text-amber-300 text-sm">Kutu Oyunları</div>
+                <div class="text-xs text-slate-300 mt-1">Grup ve parti oyunları</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-arena-surface/90 border border-arena-pink/40">
+                <div class="font-bold text-pink-300 text-sm">Konforlu Ortam</div>
+                <div class="text-xs text-slate-300 mt-1">Arkadaş buluşmalarına uygun</div>
+              </div>
+            </div>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button type="button" onclick="openReservationModal('Okey & Kutu Oyunları Masası')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-arena-emerald to-teal-400 text-slate-950 font-bold text-sm cursor-pointer">
+                Masa Rezervasyonu Yap
+              </button>
+              <button type="button" onclick="openShowcaseModal('okey-kutu')" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-arena-surface border border-arena-emerald/40 text-emerald-300 font-semibold text-sm cursor-pointer">
+                Alan Detaylarını Gör
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-arena-surface border border-arena-emerald/40 p-5 sm:p-6">
+              <svg class="w-full h-44 sm:h-48" viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Okey ve Kutu Oyunları Görseli">
+                <rect x="24" y="26" width="312" height="138" rx="18" fill="#121826" stroke="#10B981" stroke-opacity="0.6" stroke-width="2" />
+                <rect x="52" y="102" width="142" height="18" rx="4" fill="#92400E" stroke="#FBBF24" stroke-width="1.6" />
+                <rect x="64" y="80" width="20" height="28" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" />
+                <text x="74" y="99" text-anchor="middle" fill="#EF4444" font-family="Inter, sans-serif" font-weight="800" font-size="13">12</text>
+                <rect x="90" y="80" width="20" height="28" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" />
+                <text x="100" y="99" text-anchor="middle" fill="#111827" font-family="Inter, sans-serif" font-weight="800" font-size="13">13</text>
+                <rect x="116" y="80" width="20" height="28" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" />
+                <text x="126" y="99" text-anchor="middle" fill="#0EA5E9" font-family="Inter, sans-serif" font-weight="800" font-size="13">1</text>
+                <rect x="224" y="54" width="84" height="84" rx="12" fill="#0F172A" stroke="#F43F8E" stroke-width="2" />
+                <circle cx="248" cy="78" r="5.5" fill="#10B981" />
+                <circle cx="284" cy="78" r="5.5" fill="#0EA5E9" />
+                <circle cx="266" cy="96" r="6.5" fill="#FBBF24" />
+                <circle cx="248" cy="114" r="5.5" fill="#F43F8E" />
+                <circle cx="284" cy="114" r="5.5" fill="#FF5500" />
+              </svg>
+              <p class="text-center text-xs text-slate-400 mt-3">
+                Simülasyon ve PlayStation seanslarına eşlik eden sosyal oyun masaları
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vitrin" class="py-16 sm:py-20 bg-arena-bg border-t border-arena-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-purple-400">04 / Etkileşimli Salon Vitrinimiz</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">
+              Alanlarımızı <span class="bg-gradient-to-r from-arena-orange via-arena-pink to-arena-blue bg-clip-text text-transparent">Yakından İnceleyin</span>
+            </h2>
+            <p class="text-slate-400 text-xs sm:text-sm mt-2">
+              Herhangi bir karta dokunarak hizmet detaylarını açabilirsiniz.
+            </p>
+          </div>
+          <a href="https://instagram.com/ggarenaerzurum" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-pink-400">
+            Instagram: @ggarenaerzurum →
+          </a>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <button type="button" onclick="openShowcaseModal('simulasyon-yaris')" class="text-left rounded-2xl bg-arena-card border border-arena-orange/50 p-5 card-hover cursor-pointer">
+            <div class="h-28 sm:h-32 rounded-xl bg-gradient-to-br from-arena-orange via-amber-500 to-arena-pink flex flex-col justify-between p-4 mb-4">
+              <span class="font-display text-[11px] font-extrabold text-slate-950 bg-white/90 px-2 py-0.5 rounded w-fit">SİMÜLASYON 01</span>
+              <span class="font-display text-sm sm:text-base font-extrabold text-white">MOZA & THRUSTMASTER</span>
+            </div>
+            <h3 class="font-bold text-white text-base">Yarış, Tır & Otobüs</h3>
+            <p class="text-xs text-slate-300 mt-1">Arkadaş gruplarıyla ortak sürüş ve çoklu senaryo desteği.</p>
+          </button>
+
+          <button type="button" onclick="openShowcaseModal('ps5-salon')" class="text-left rounded-2xl bg-arena-card border border-arena-blue/50 p-5 card-hover cursor-pointer">
+            <div class="h-28 sm:h-32 rounded-xl bg-gradient-to-br from-arena-blue via-indigo-500 to-arena-purple flex flex-col justify-between p-4 mb-4">
+              <span class="font-display text-[11px] font-extrabold text-slate-950 bg-white/90 px-2 py-0.5 rounded w-fit">SALON İÇİ 02</span>
+              <span class="font-display text-sm sm:text-base font-extrabold text-white">+100 OYUN PS5</span>
+            </div>
+            <h3 class="font-bold text-white text-base">+100 Oyun Seçeneği</h3>
+            <p class="text-xs text-slate-300 mt-1">Salon içi geniş ekranlarda kesintisiz konsol deneyimi.</p>
+          </button>
+
+          <button type="button" onclick="openShowcaseModal('ps5-kiralama')" class="text-left rounded-2xl bg-arena-card border border-arena-pink/50 p-5 card-hover cursor-pointer">
+            <div class="h-28 sm:h-32 rounded-xl bg-gradient-to-br from-arena-pink via-rose-500 to-arena-orange flex flex-col justify-between p-4 mb-4">
+              <span class="font-display text-[11px] font-extrabold text-slate-950 bg-white/90 px-2 py-0.5 rounded w-fit">KİRALAMA 03</span>
+              <span class="font-display text-sm sm:text-base font-extrabold text-white">EVE PS5 KİRALA</span>
+            </div>
+            <h3 class="font-bold text-white text-base">Eve Kiralama Hizmeti</h3>
+            <p class="text-xs text-slate-300 mt-1">+100 oyun seçeneğiyle evinizde PlayStation 5 keyfi.</p>
+          </button>
+
+          <button type="button" onclick="openShowcaseModal('okey-kutu')" class="text-left rounded-2xl bg-arena-card border border-arena-emerald/50 p-5 card-hover cursor-pointer">
+            <div class="h-28 sm:h-32 rounded-xl bg-gradient-to-br from-arena-emerald via-teal-500 to-arena-amber flex flex-col justify-between p-4 mb-4">
+              <span class="font-display text-[11px] font-extrabold text-slate-950 bg-white/90 px-2 py-0.5 rounded w-fit">MASA OYUNLARI 04</span>
+              <span class="font-display text-sm sm:text-base font-extrabold text-white">OKEY & KUTU OYUNLARI</span>
+            </div>
+            <h3 class="font-bold text-white text-base">Grup Buluşma Alanı</h3>
+            <p class="text-xs text-slate-300 mt-1">Arkadaş gruplarına özel okey ve kutu oyunları masaları.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="iletisim" class="py-16 sm:py-20 bg-arena-surface border-t border-arena-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 sm:gap-10">
+          <div class="lg:col-span-5 space-y-5">
+            <span class="text-xs font-bold uppercase tracking-widest text-arena-orange">İletişim & Konum</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">
+              <span class="bg-gradient-to-r from-arena-orange via-arena-amber to-arena-pink bg-clip-text text-transparent">GG ARENA</span> — Yakutiye, Erzurum
+            </h2>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Simülasyon kokpitleri, salon içi veya eve kiralık +100 oyunlu PlayStation 5 ve okey & kutu oyunları için bize doğrudan ulaşabilir veya formu doldurabilirsiniz.
+            </p>
+
+            <div class="space-y-3 pt-1">
+              <a href="tel:+905051405238" class="flex items-center justify-between p-4 rounded-2xl bg-gradient-to-r from-arena-orange/15 to-arena-card border border-arena-orange/50">
+                <div>
+                  <div class="text-xs text-amber-300">Telefon</div>
+                  <div class="font-display font-bold text-sm sm:text-base text-white mt-0.5">0505 140 52 38</div>
+                </div>
+                <span class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-arena-orange/20 text-arena-orange">Hemen Ara</span>
+              </a>
+
+              <a href="https://instagram.com/ggarenaerzurum" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-gradient-to-r from-arena-pink/15 to-arena-card border border-arena-pink/50">
+                <div>
+                  <div class="text-xs text-pink-300">Instagram</div>
+                  <div class="font-bold text-sm sm:text-base text-white mt-0.5">@ggarenaerzurum</div>
+                </div>
+                <span class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-arena-pink/20 text-pink-400">Profili Aç</span>
+              </a>
+
+              <a href="https://maps.app.goo.gl/tDtREw4BgUiPkvVC9" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-gradient-to-r from-arena-blue/15 to-arena-card border border-arena-blue/50">
+                <div>
+                  <div class="text-xs text-sky-300">Konum (Yakutiye / Erzurum)</div>
+                  <div class="font-bold text-sm sm:text-base text-white mt-0.5">Google Haritalar Yol Tarifi</div>
+                </div>
+                <span class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-arena-blue/20 text-sky-400">Haritada Gör</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="rounded-3xl bg-arena-card border border-arena-pink/40 p-5 sm:p-8 shadow-xl shadow-arena-pink/10">
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-1">İletişim & Rezervasyon Formu</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mb-5">
+                Hizmet seçiminizi ve iletişim bilgilerinizi bırakın; talebinizi anında kaydedelim.
+              </p>
+
+              <form id="contact-inquiry-form" class="space-y-4">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contact-name" class="block text-xs font-medium text-amber-300 mb-1.5">Adınız Soyadınız</label>
+                    <input id="contact-name" type="text" required placeholder="Adınız Soyadınız" class="w-full px-4 py-3 rounded-xl bg-arena-surface border border-arena-border text-white text-sm focus:outline-none focus:border-arena-orange" />
+                  </div>
+                  <div>
+                    <label for="contact-phone" class="block text-xs font-medium text-pink-300 mb-1.5">Telefon Numaranız</label>
+                    <input id="contact-phone" type="tel" required placeholder="05XX XXX XX XX" class="w-full px-4 py-3 rounded-xl bg-arena-surface border border-arena-border text-white text-sm focus:outline-none focus:border-arena-pink" />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contact-service" class="block text-xs font-medium text-sky-300 mb-1.5">Hizmet Alanı</label>
+                    <select id="contact-service" class="w-full px-4 py-3 rounded-xl bg-arena-surface border border-arena-border text-white text-sm focus:outline-none focus:border-arena-blue">
+                      <option value="Simülasyon Merkezi (Moza & Thrustmaster - Yarış / Tır / Otobüs)">Simülasyon Merkezi (Yarış / Tır / Otobüs)</option>
+                      <option value="PlayStation 5 - Salon İçi (+100 Oyun)">PlayStation 5 - Salon İçi (+100 Oyun)</option>
+                      <option value="PlayStation 5 - Eve Kiralama (+100 Oyun)">PlayStation 5 - Eve Kiralama (+100 Oyun)</option>
+                      <option value="Okey & Kutu Oyunları">Okey & Kutu Oyunları</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="contact-group" class="block text-xs font-medium text-purple-300 mb-1.5">Kişi Sayısı / Zaman Tercihi</label>
+                    <input id="contact-group" type="text" placeholder="Örn: 4 Kişi / Akşam Seansı veya Hafta Sonu Kiralama" class="w-full px-4 py-3 rounded-xl bg-arena-surface border border-arena-border text-white text-sm focus:outline-none focus:border-arena-purple" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="contact-note" class="block text-xs font-medium text-slate-300 mb-1.5">Mesajınız veya Tercihiniz</label>
+                  <textarea id="contact-note" rows="3" placeholder="İstediğiniz sürüş modu, PS5 kiralama veya masa talebinizi yazabilirsiniz..." class="w-full px-4 py-3 rounded-xl bg-arena-surface border border-arena-border text-white text-sm focus:outline-none focus:border-arena-orange"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-arena-orange via-arena-pink to-arena-purple text-white font-bold text-sm sm:text-base shadow-lg cursor-pointer">
+                  İletişim & Rezervasyon Talebi Gönder
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-10 bg-arena-bg border-t border-arena-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div class="flex items-center gap-3">
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="GG ARENA Alt Logo">
+          <defs>
+            <linearGradient id="ggFooterGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF5500" />
+              <stop offset="50%" stop-color="#FBBF24" />
+              <stop offset="100%" stop-color="#F43F8E" />
+            </linearGradient>
+          </defs>
+          <polygon points="32,4 56,17 56,47 32,60 8,47 8,17" fill="#15192E" stroke="url(#ggFooterGrad)" stroke-width="3" />
+          <text x="32" y="38" text-anchor="middle" fill="#FFFFFF" font-family="Orbitron, sans-serif" font-weight="800" font-size="14">GG</text>
+          <text x="32" y="48" text-anchor="middle" fill="#FBBF24" font-family="Orbitron, sans-serif" font-weight="700" font-size="6.5">ARENA</text>
+        </svg>
+        <div>
+          <span class="font-display font-bold bg-gradient-to-r from-arena-orange via-arena-amber to-arena-pink bg-clip-text text-transparent tracking-wider">GG ARENA</span>
+          <span class="block text-xs text-slate-400">Yakutiye, Erzurum</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5 text-xs sm:text-sm text-slate-300">
+        <a href="tel:+905051405238">0505 140 52 38</a>
+        <a href="https://instagram.com/ggarenaerzurum" target="_blank" rel="noopener noreferrer">@ggarenaerzurum</a>
+        <a href="https://maps.app.goo.gl/tDtREw4BgUiPkvVC9" target="_blank" rel="noopener noreferrer">Konum (Google Haritalar)</a>
+      </div>
+
+      <p class="text-xs text-slate-500">
+        © 2026 GG ARENA. Tüm hakları saklıdır.
+      </p>
+    </div>
+  </footer>
+
+  <div id="reservation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="reservation-modal-title">
+    <div class="w-full max-w-md max-h-[90vh] overflow-y-auto my-auto rounded-3xl bg-arena-card border border-arena-pink/50 p-5 sm:p-7 relative shadow-2xl">
+      <button type="button" onclick="closeReservationModal()" aria-label="Pencereyi Kapat" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-arena-surface border border-arena-border text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+
+      <span class="text-xs font-bold uppercase tracking-widest text-arena-orange">Hızlı Rezervasyon</span>
+      <h3 id="reservation-modal-title" class="font-display text-xl sm:text-2xl font-bold text-white mt-1 mb-4 pr-8">Yer Ayırtın</h3>
+
+      <form id="modal-reservation-form" class="space-y-3.5">
+        <div>
+          <label for="modal-service" class="block text-xs font-medium text-amber-300 mb-1">Seçilen Hizmet</label>
+          <input id="modal-service" type="text" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-arena-surface border border-arena-orange/50 text-amber-300 font-semibold text-sm" />
+        </div>
+        <div>
+          <label for="modal-name" class="block text-xs font-medium text-slate-300 mb-1">Adınız Soyadınız</label>
+          <input id="modal-name" type="text" required placeholder="Adınız Soyadınız" class="w-full px-3.5 py-2.5 rounded-xl bg-arena-surface border border-arena-border text-white text-sm focus:outline-none focus:border-arena-orange" />
+        </div>
+        <div>
+          <label for="modal-phone" class="block text-xs font-medium text-slate-300 mb-1">Telefon Numaranız</label>
+          <input id="modal-phone" type="tel" required placeholder="05XX XXX XX XX" class="w-full px-3.5 py-2.5 rounded-xl bg-arena-surface border border-arena-border text-white text-sm focus:outline-none focus:border-arena-pink" />
+        </div>
+        <div>
+          <label for="modal-time" class="block text-xs font-medium text-slate-300 mb-1">Tarih / Saat veya Kişi Bilgisi</label>
+          <input id="modal-time" type="text" required placeholder="Örn: Bugün 19:30 / 4 Kişi" class="w-full px-3.5 py-2.5 rounded-xl bg-arena-surface border border-arena-border text-white text-sm focus:outline-none focus:border-arena-blue" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-arena-orange via-arena-pink to-arena-purple text-white font-bold text-sm cursor-pointer">
+          Rezervasyon Talebi Gönder
+        </button>
+      </form>
+
+      <div class="mt-4 pt-4 border-t border-arena-border grid grid-cols-3 gap-2 text-center text-xs">
+        <a href="tel:+905051405238" class="py-2.5 px-2 rounded-xl bg-arena-surface border border-arena-orange/40 text-arena-orange font-semibold">0505 140 52 38</a>
+        <a href="https://instagram.com/ggarenaerzurum" target="_blank" rel="noopener noreferrer" class="py-2.5 px-2 rounded-xl bg-arena-surface border border-arena-pink/40 text-pink-400 font-semibold">@ggarenaerzurum</a>
+        <a href="https://maps.app.goo.gl/tDtREw4BgUiPkvVC9" target="_blank" rel="noopener noreferrer" class="py-2.5 px-2 rounded-xl bg-arena-surface border border-arena-blue/40 text-sky-400 font-semibold">Konum</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="showcase-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="showcase-title">
+    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto my-auto rounded-3xl bg-arena-card border border-arena-pink/50 p-5 sm:p-8 relative shadow-2xl">
+      <button type="button" onclick="closeShowcaseModal()" aria-label="Detay Penceresini Kapat" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-arena-surface border border-arena-border text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+
+      <span id="showcase-badge" class="inline-block px-3 py-1 rounded-lg text-xs font-bold uppercase bg-gradient-to-r from-arena-orange/25 to-arena-pink/25 text-amber-300">Hizmet Detayı</span>
+      <h3 id="showcase-title" class="font-display text-xl sm:text-2xl font-bold text-white mt-3 mb-2 pr-8"></h3>
+      <p id="showcase-desc" class="text-slate-300 text-sm leading-relaxed mb-5"></p>
+
+      <ul id="showcase-points" class="space-y-2 text-sm text-slate-200 mb-6 bg-arena-surface p-4 rounded-2xl border border-arena-border"></ul>
+
+      <div class="flex flex-wrap items-center justify-end gap-3">
+        <button type="button" onclick="closeShowcaseModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-arena-surface border border-arena-border text-slate-300 text-sm font-medium cursor-pointer">
+          Kapat
+        </button>
+        <button type="button" id="showcase-reserve-btn" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-arena-orange via-arena-pink to-arena-purple text-white text-sm font-bold cursor-pointer">
+          Bu Hizmet İçin Rezervasyon Yap
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-notification" class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-5 z-50 hidden sm:max-w-sm rounded-2xl bg-arena-card border border-arena-emerald/60 p-4 shadow-2xl">
+    <div class="flex items-start gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-arena-emerald mt-1.5 shrink-0"></span>
+      <div>
+        <div class="font-bold text-sm text-white">Talebiniz Kaydedildi</div>
+        <p id="toast-text" class="text-xs text-slate-300 mt-1 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const mobileToggle = document.getElementById('mobile-menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileToggle.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileToggle.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const showcaseData = {
+      'simulasyon-yaris': {
+        badge: 'Simülasyon • Yarış',
+        title: 'Moza & Thrustmaster Yarış Seansları',
+        desc: 'Profesyonel Moza ve Thrustmaster ekipmanlarıyla donatılmış simülasyon alanımızda arkadaş gruplarıyla birlikte yarış temposunu birlikte paylaşın.',
+        serviceName: 'Simülasyon Merkezi (Yarış Seansı)',
+        points: [
+          'Yüksek hassasiyetli direksiyon ve pedal sistemi',
+          'Arkadaş gruplarıyla birlikte aynı anda sürüş imkanı',
+          'Bireysel ve grup seanslarına uygun kurumsal düzen',
+        ],
+      },
+      'simulasyon-tir': {
+        badge: 'Simülasyon • Tır',
+        title: 'Arkadaş Gruplarıyla Tır & Konvoy Sürüşü',
+        desc: 'Profesyonel Moza ve Thrustmaster sistemlerle ağır vasıta ve uzun yol sürüşünü ekibinizle birlikte deneyimleyin.',
+        serviceName: 'Simülasyon Merkezi (Tır & Konvoy)',
+        points: [
+          'Gerçekçi sürüş fiziği ve konvoy uyumu',
+          'Arkadaş gruplarına özel ortak sürüş oturumları',
+          'Konforlu kokpit ve odaklanmış oyun ortamı',
+        ],
+      },
+      'simulasyon-otobus': {
+        badge: 'Simülasyon • Otobüs',
+        title: 'Şehirlerarası & Grup Otobüs Sürüşü',
+        desc: 'İster yarış ister tır ister otobüs sürün; çok yönlü simülasyon altyapımızla her sürüş tarzına hazır kokpitler sunuyoruz.',
+        serviceName: 'Simülasyon Merkezi (Otobüs Sürüşü)',
+        points: [
+          'Geniş dönüş açıları ve akıcı sürüş kontrolü',
+          'Arkadaş gruplarıyla keyifli rota ve sürüş paylaşımı',
+          'Hızlı seans başlangıcı ve teknik destek',
+        ],
+      },
+      'ps5-salon': {
+        badge: 'PlayStation 5 • Salon İçi',
+        title: 'Salon İçi PlayStation 5 (+100 Oyun)',
+        desc: '+100 oyun seçeneğiyle salonumuzda arkadaş grubunuzla veya bireysel olarak PlayStation 5 oynayın.',
+        serviceName: 'Salon İçi PlayStation 5 (+100 Oyun)',
+        points: [
+          '+100 oyun seçeneğiyle geniş konsol deneyimi',
+          'Arkadaş gruplarıyla ortak oynamaya uygun salon düzeni',
+          'Bireysel ve grup seans seçenekleri',
+        ],
+      },
+      'ps5-kiralama': {
+        badge: 'PlayStation 5 • Eve Kiralama',
+        title: 'Eve Kiralama Seçenekleriyle PlayStation 5 (+100 Oyun)',
+        desc: '+100 oyun seçeneğiyle evde keyifli vakit geçirmek için PlayStation 5 kiralama hizmetimizden faydalanın.',
+        serviceName: 'Eve PlayStation 5 Kiralama (+100 Oyun)',
+        points: [
+          '+100 oyun seçeneğiyle eve kiralama hizmeti',
+          'Arkadaş grupları ve ev buluşmaları için pratik çözüm',
+          'Telefonla hızlı bilgi ve müsaitlik sorgulama',
+        ],
+      },
+      'okey-kutu': {
+        badge: 'Sosyal Alan • Okey & Kutu Oyunları',
+        title: 'Okey & Kutu Oyunları Masa Alanı',
+        desc: 'Arkadaş gruplarınızla sohbet edip keyifli vakit geçirebileceğiniz düzenli okey ve kutu oyunları masaları sunuyoruz.',
+        serviceName: 'Okey & Kutu Oyunları Masası',
+        points: [
+          'Okey ve kutu oyunları alternatifleri',
+          'Arkadaş gruplarına uygun konforlu oturma düzeni',
+          'Simülasyon ve PlayStation alanlarıyla aynı çatı altında',
+        ],
+      },
+    };
+
+    const showcaseModal = document.getElementById('showcase-modal');
+    const showcaseBadge = document.getElementById('showcase-badge');
+    const showcaseTitle = document.getElementById('showcase-title');
+    const showcaseDesc = document.getElementById('showcase-desc');
+    const showcasePoints = document.getElementById('showcase-points');
+    const showcaseReserveBtn = document.getElementById('showcase-reserve-btn');
+
+    function openShowcaseModal(key) {
+      const item = showcaseData[key];
+      if (!item) return;
+
+      showcaseBadge.textContent = item.badge;
+      showcaseTitle.textContent = item.title;
+      showcaseDesc.textContent = item.desc;
+      showcasePoints.innerHTML = item.points
+        .map((pt) => `<li class="flex items-start gap-2"><span class="text-arena-pink font-bold">•</span><span>${pt}</span></li>`)
+        .join('');
+
+      showcaseReserveBtn.onclick = () => {
+        closeShowcaseModal();
+        openReservationModal(item.serviceName);
+      };
+
+      showcaseModal.classList.remove('hidden');
+      showcaseModal.classList.add('flex');
+    }
+
+    function closeShowcaseModal() {
+      showcaseModal.classList.add('hidden');
+      showcaseModal.classList.remove('flex');
+    }
+
+    showcaseModal.addEventListener('click', (e) => {
+      if (e.target === showcaseModal) closeShowcaseModal();
+    });
+
+    const reservationModal = document.getElementById('reservation-modal');
+    const modalServiceField = document.getElementById('modal-service');
+
+    function openReservationModal(serviceText) {
+      modalServiceField.value = serviceText;
+      reservationModal.classList.remove('hidden');
+      reservationModal.classList.add('flex');
+      mobileMenu.classList.add('hidden');
+      mobileToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    function closeReservationModal() {
+      reservationModal.classList.add('hidden');
+      reservationModal.classList.remove('flex');
+    }
+
+    reservationModal.addEventListener('click', (e) => {
+      if (e.target === reservationModal) closeReservationModal();
+    });
+
+    const toastNotification = document.getElementById('toast-notification');
+    const toastText = document.getElementById('toast-text');
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toastNotification.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastNotification.classList.add('hidden');
+      }, 5000);
+    }
+
+    document.getElementById('modal-reservation-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('modal-name').value.trim();
+      const service = document.getElementById('modal-service').value.trim();
+      closeReservationModal();
+      showToast(`${name}, "${service}" rezervasyon talebiniz alındı. Detaylar için 0505 140 52 38 numarasından da ulaşabilirsiniz.`);
+      this.reset();
+    });
+
+    document.getElementById('contact-inquiry-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const service = document.getElementById('contact-service').value;
+      showToast(`${name}, "${service}" için iletişim talebiniz başarıyla oluşturuldu.`);
+      this.reset();
+    });
+  </script>
+</body>
+</html>
